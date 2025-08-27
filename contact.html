@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #74ebd5, #9face6);
+      margin: 0;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      background: #444;
+      padding: 12px;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    nav a:hover {
+      color: #74ebd5;
+    }
+    .form-container {
+      background: #fff;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+      width: 350px;
+      margin: 60px auto;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #444;
+    }
+    input, textarea, button {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      outline: none;
+      transition: 0.3s;
+    }
+    input:focus, textarea:focus {
+      border-color: #6c63ff;
+      box-shadow: 0 0 8px rgba(108,99,255,0.4);
+    }
+    button {
+      background: #6c63ff;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+    }
+    button:hover {
+      background: #5548d9;
+    }
+    .error {
+      color: red;
+      font-size: 13px;
+      margin-top: -5px;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="contact.html">Contact Form</a>
+    <a href="todo.html">To-Do List</a>
+  </nav>
+  <div class="form-container">
+    <h2>Contact Us</h2>
+    <form id="contactForm">
+      <input type="text" id="name" placeholder="Your Name">
+      <p class="error" id="nameError"></p>
+      <input type="email" id="email" placeholder="Your Email">
+      <p class="error" id="emailError"></p>
+      <textarea id="message" placeholder="Your Message"></textarea>
+      <p class="error" id="msgError"></p>
+      <button type="submit">Send</button>
+    </form>
+  </div>
+  <script>
+    const form = document.getElementById("contactForm");
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      let valid = true;
+      document.querySelectorAll(".error").forEach(el => el.innerText = "");
+      const name = document.getElementById("name").value.trim();
+      if (name === "") {
+        document.getElementById("nameError").innerText = "Name is required";
+        valid = false;
+      }
+      const email = document.getElementById("email").value.trim();
+      const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (!email.match(emailPattern)) {
+        document.getElementById("emailError").innerText = "Enter a valid email";
+        valid = false;
+      }
+      const msg = document.getElementById("message").value.trim();
+      if (msg === "") {
+        document.getElementById("msgError").innerText = "Message cannot be empty";
+        valid = false;
+      }
+      if (valid) {
+        alert("Form submitted successfully 🎉");
+        form.reset();
+      }
+    });
+  </script>
+</body>
+</html>
